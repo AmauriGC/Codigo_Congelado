@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código Congelado — juego de programación</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <!-- ====================================================== -->
+    <!-- PANTALLA 1: INICIO                                      -->
+    <!-- ====================================================== -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <h1 class="titulo">Código Congelado</h1>
+      <p class="subtitulo">Mini juego para practicar programación básica</p>
+
+      <div class="tarjeta">
+        <p>Resuelve retos de <strong>variables</strong>, <strong>condicionales</strong>,
+           <strong>ciclos</strong> y <strong>funciones</strong> para avanzar de nivel.</p>
+        <ul class="reglas">
+          <li>Cada respuesta <strong>correcta</strong> suma <strong>10 puntos</strong>.</li>
+          <li>Empiezas con <strong>3 vidas</strong>: cada respuesta incorrecta te quita una.</li>
+          <li>Si te quedas sin vidas, pierdes. Si respondes todos los niveles, ganas.</li>
+        </ul>
+      </div>
+
+      <button id="btn-iniciar" class="boton boton-grande">Iniciar</button>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- PANTALLA 2: PREGUNTA                                    -->
+    <!-- ====================================================== -->
+    <section id="pantalla-pregunta" class="pantalla">
+      <header class="barra-estado">
+        <span id="nivel-info" class="chip">Nivel 1</span>
+        <span id="vidas-info" class="chip chip-vidas">Vidas: &#10084;&#65039;&#10084;&#65039;&#10084;&#65039;</span>
+        <span id="puntos-info" class="chip chip-puntos">Puntos: 0</span>
+      </header>
+
+      <div class="tarjeta">
+        <span id="tema-info" class="etiqueta-tema">tema</span>
+        <h2 id="texto-pregunta" class="pregunta">¿Qué imprime este código?</h2>
+        <pre id="codigo-pregunta" class="bloque-codigo"><code></code></pre>
+
+        <div id="opciones" class="opciones">
+          <!-- Los botones A / B / C / D se generan con JavaScript -->
+        </div>
+
+        <div id="retro" class="retro oculto">
+          <p id="retro-texto" class="retro-texto"></p>
+          <p id="retro-explicacion" class="explicacion"></p>
+          <button id="btn-siguiente" class="boton">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- PANTALLA 3: RESULTADO FINAL                             -->
+    <!-- ====================================================== -->
+    <section id="pantalla-resultado" class="pantalla">
+      <h1 id="titulo-resultado" class="titulo">Resultado</h1>
+
+      <div class="tarjeta">
+        <p id="mensaje-resultado" class="mensaje-resultado"></p>
+        <p class="puntuacion-final">Puntuación final: <strong id="puntos-final">0</strong> puntos</p>
+        <p id="aciertos-final" class="aciertos"></p>
+      </div>
+
+      <button id="btn-reiniciar" class="boton boton-grande">Jugar de nuevo</button>
+    </section>
+
+  </main>
+
+  <footer class="pie">Hecho con Python · Metodología Cascada · Código Congelado</footer>
+
+  <script src="game.js"></script>
+</body>
+</html>

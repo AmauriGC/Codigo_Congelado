@@ -1,0 +1,271 @@
+/* ============================================================
+   Código Congelado v2 — estilos
+   Tema "hielo". El juego en sí se dibuja en <canvas>; aquí van
+   las pantallas (inicio / resultado) y los recuadros que se
+   superponen sobre el lienzo (HUD, cuadro de pregunta, feedback).
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --azul-profundo: #14304f;
+  --azul-medio:    #2f6fa3;
+  --azul-hielo:    #8fd3ea;
+  --azul-claro:    #dff2fb;
+  --blanco:        #ffffff;
+  --verde:         #2ecc71;
+  --verde-suave:   #d6f7e3;
+  --rojo:          #e74c3c;
+  --rojo-suave:    #fbdcd8;
+  --dorado:        #d9a312;
+  --morado:        #8e5bd1;
+  --gris-codigo:   #16212e;
+  --sombra:        0 8px 24px rgba(20, 48, 79, 0.22);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #9ed6ea 0%, #cdebf8 45%, #eef9fd 100%);
+  color: var(--azul-profundo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+  line-height: 1.5;
+}
+
+#juego {
+  width: 100%;
+  max-width: 1000px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------- Pantallas ---------------- */
+.pantalla { display: none; width: 100%; }
+.pantalla.activa { display: block; animation: aparecer 0.3s ease; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px);} to {opacity:1; transform:none;} }
+
+/* ---------------- Textos / tarjetas ---------------- */
+.titulo {
+  text-align: center;
+  font-size: 2.3rem;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+}
+.titulo .v2 {
+  font-size: 1rem;
+  vertical-align: super;
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+.subtitulo { text-align: center; margin-bottom: 20px; opacity: 0.85; }
+
+.tarjeta {
+  background: var(--blanco);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--sombra);
+  margin-bottom: 18px;
+}
+.reglas { list-style: none; }
+.reglas li { margin: 8px 0; padding-left: 22px; position: relative; }
+.reglas li::before { content: "•"; position: absolute; left: 6px; color: var(--azul-medio); font-weight: 800; }
+
+kbd {
+  display: inline-block;
+  background: #eef4f8;
+  border: 1px solid #b9cdd9;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 0.88em;
+  color: var(--azul-profundo);
+}
+
+/* ---------------- Botones ---------------- */
+.boton {
+  display: inline-block;
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0c2238;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+}
+.boton:hover:not(:disabled) { transform: translateY(-2px); background: var(--azul-medio); }
+.boton:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #0c2238; }
+.boton:disabled { opacity: 0.6; cursor: progress; }
+.boton-grande { display: block; width: 100%; padding: 16px; font-size: 1.15rem; }
+.aviso-carga { text-align: center; margin-top: 10px; font-size: 0.85rem; opacity: 0.6; }
+.aviso-carga.oculto { display: none; }
+
+/* ============================================================
+   ESCENARIO DEL JUEGO (ocupa TODA la pantalla)
+   ============================================================ */
+#pantalla-juego.activa {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #0b1c2e;          /* se ve sólo un instante mientras carga el lienzo */
+}
+.escenario {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- capa común a HUD / cuadro / feedback ---- */
+.hud, .cuadro, .feedback { position: absolute; z-index: 3; }
+
+/* ---- HUD: arriba a la izquierda ---- */
+.hud {
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 48%;
+}
+.hud-item {
+  background: rgba(255,255,255,0.92);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  box-shadow: 0 2px 8px rgba(20,48,79,0.18);
+  white-space: nowrap;
+}
+.hud-puntos  { color: var(--dorado); }
+.hud-revivir { color: var(--morado); }
+.hud-x2 {
+  color: var(--blanco);
+  background: var(--dorado);
+  animation: latido 0.9s ease-in-out infinite;
+}
+@keyframes latido { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+.hud-x2.oculto { display: none; }
+
+/* ---- cuadro de la pregunta: arriba a la derecha ---- */
+.cuadro {
+  top: 10px;
+  right: 10px;
+  width: 46%;
+  max-width: 430px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 16px rgba(20,48,79,0.25);
+  border: 3px solid var(--azul-medio);
+}
+.cuadro-normal { border-color: var(--azul-medio); }
+.cuadro-premio { border-color: var(--dorado);  background: #fff7e3; }
+.cuadro-trampa { border-color: var(--rojo);    background: #fdecea; }
+
+.cuadro-banner {
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+  margin-bottom: 4px;
+}
+.cuadro-premio .cuadro-banner { color: var(--dorado); }
+.cuadro-trampa .cuadro-banner { color: var(--rojo); }
+
+.cuadro-meta { font-size: 0.72rem; opacity: 0.7; margin-bottom: 6px; }
+.cuadro-pregunta { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+.cuadro-codigo {
+  background: var(--gris-codigo);
+  color: #e6edf3;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  max-height: 200px;
+}
+.cuadro-codigo:empty { display: none; }
+.cuadro-codigo code { font-family: inherit; }
+
+/* ---- feedback (tras responder) ---- */
+.feedback {
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(620px, 92%);
+  background: rgba(255,255,255,0.97);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 24px rgba(20,48,79,0.3);
+  text-align: center;
+  border-top: 6px solid var(--azul-medio);
+}
+.feedback.exito  { border-top-color: var(--verde); }
+.feedback.fallo  { border-top-color: var(--rojo); }
+.feedback.oculto { display: none; }
+.feedback-titulo { font-size: 1.15rem; font-weight: 900; margin-bottom: 4px; }
+.feedback.exito .feedback-titulo { color: var(--verde); }
+.feedback.fallo .feedback-titulo { color: var(--rojo); }
+.feedback-detalle { font-size: 0.95rem; margin-bottom: 4px; }
+.feedback-explica { font-size: 0.88rem; opacity: 0.85; margin-bottom: 6px; }
+.feedback-pista   { font-size: 0.78rem; opacity: 0.6; }
+
+/* ---- ayuda de teclas: pastilla flotante abajo ---- */
+.ayuda-teclas {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  margin: 0;
+  background: rgba(255,255,255,0.86);
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(11,28,46,0.3);
+  pointer-events: none;
+}
+
+/* ---------------- Pantalla de resultado ---------------- */
+.mensaje-resultado { font-size: 1.3rem; text-align: center; margin-bottom: 12px; }
+.puntuacion-final  { text-align: center; font-size: 1.15rem; }
+.puntuacion-final strong { font-size: 1.7rem; color: var(--dorado); }
+.aciertos { text-align: center; margin-top: 8px; opacity: 0.8; }
+#titulo-resultado.victoria { color: var(--verde); }
+#titulo-resultado.derrota  { color: var(--rojo); }
+
+/* ---------------- Utilidades / pie ---------------- */
+.oculto { display: none !important; }
+.pie { margin-top: 14px; font-size: 0.8rem; opacity: 0.6; text-align: center; }
+
+/* ---------------- Pantallas pequeñas ---------------- */
+@media (max-width: 560px) {
+  .titulo { font-size: 1.8rem; }
+  .hud { max-width: 60%; }
+  .hud-item { font-size: 0.72rem; padding: 3px 7px; }
+  .cuadro { width: 56%; padding: 8px 9px; }
+  .cuadro-pregunta { font-size: 0.82rem; }
+  .cuadro-codigo { font-size: 0.7rem; max-height: 130px; }
+  .feedback-titulo { font-size: 1rem; }
+  .ayuda-teclas { font-size: 0.75rem; }
+}

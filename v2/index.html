@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código Congelado v2 — el juego</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="juego">
+
+    <!-- ================= PANTALLA: INICIO ================= -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <h1 class="titulo">Código Congelado <span class="v2">v2</span></h1>
+      <p class="subtitulo">Camina, párate sobre tu respuesta y sobrevive a las preguntas</p>
+
+      <div class="tarjeta">
+        <p>Cada partida arma una <strong>ronda nueva</strong>: las preguntas van de las
+           más fáciles a las más difíciles, pero <strong>cambian cada vez</strong>.</p>
+        <ul class="reglas">
+          <li>Muévete con <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>W</kbd> (izquierda, abajo, derecha, arriba).</li>
+          <li>Párate <strong>3 segundos</strong> sobre la plataforma de la respuesta que creas correcta para enviarla.</li>
+          <li>Acierto: <strong>+10 puntos</strong>. Error: <strong>−1 vida</strong> (empiezas con 3).</li>
+          <li><strong>Preguntas premio ★</strong>: si las aciertas ganas <em>×2 puntos</em>, <em>+1 vida</em> o <em>+1 ficha para revivir</em>.</li>
+          <li><strong>Preguntas trampa ⚠️</strong>: cuidado, si fallas pierdes <strong>2 vidas</strong>.</li>
+          <li>Si te quedas sin vidas y tienes una <strong>ficha ⭐</strong>, revives con 1 vida gratis.</li>
+        </ul>
+      </div>
+
+      <button id="btn-iniciar" class="boton boton-grande" disabled>Cargando…</button>
+      <p id="aviso-carga" class="aviso-carga">Cargando imágenes del personaje…</p>
+    </section>
+
+    <!-- ================= PANTALLA: JUEGO ================= -->
+    <section id="pantalla-juego" class="pantalla">
+      <div class="escenario">
+        <canvas id="lienzo" width="960" height="600">Tu navegador no soporta canvas.</canvas>
+
+        <!-- HUD: arriba a la izquierda -->
+        <div id="hud" class="hud">
+          <span id="hud-vidas" class="hud-item">❤️❤️❤️</span>
+          <span id="hud-puntos" class="hud-item hud-puntos">0 pts</span>
+          <span id="hud-revivir" class="hud-item hud-revivir">⭐ 0</span>
+          <span id="hud-x2" class="hud-item hud-x2 oculto">×2 activo</span>
+          <span id="hud-progreso" class="hud-item hud-progreso">1 / 1</span>
+        </div>
+
+        <!-- Cuadro de la pregunta: arriba a la derecha -->
+        <aside id="cuadro" class="cuadro cuadro-normal">
+          <div id="cuadro-banner" class="cuadro-banner">PREGUNTA</div>
+          <div id="cuadro-meta" class="cuadro-meta">tema · ★★★★★</div>
+          <p id="cuadro-pregunta" class="cuadro-pregunta">…</p>
+          <pre id="cuadro-codigo" class="cuadro-codigo"><code></code></pre>
+        </aside>
+
+        <!-- Mensaje de retroalimentación (sale tras responder) -->
+        <div id="feedback" class="feedback oculto">
+          <p id="feedback-titulo" class="feedback-titulo"></p>
+          <p id="feedback-detalle" class="feedback-detalle"></p>
+          <p id="feedback-explica" class="feedback-explica"></p>
+          <p class="feedback-pista">Pulsa <kbd>Espacio</kbd> o <kbd>Enter</kbd> para continuar</p>
+        </div>
+
+        <p class="ayuda-teclas">
+          <kbd>A</kbd> izquierda · <kbd>D</kbd> derecha · <kbd>W</kbd> arriba · <kbd>S</kbd> abajo —
+          párate 3&nbsp;s sobre una plataforma para responder
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= PANTALLA: RESULTADO ================= -->
+    <section id="pantalla-resultado" class="pantalla">
+      <h1 id="titulo-resultado" class="titulo">Resultado</h1>
+      <div class="tarjeta">
+        <p id="mensaje-resultado" class="mensaje-resultado"></p>
+        <p class="puntuacion-final">Puntuación final: <strong id="puntos-final">0</strong> puntos</p>
+        <p id="aciertos-final" class="aciertos"></p>
+      </div>
+      <button id="btn-reiniciar" class="boton boton-grande">Jugar otra ronda</button>
+    </section>
+
+  </main>
+
+  <footer class="pie">Hecho con Python (solo librería estándar) · Código Congelado v2</footer>
+
+  <script src="game.js"></script>
+</body>
+</html>

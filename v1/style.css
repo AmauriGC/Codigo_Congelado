@@ -1,0 +1,276 @@
+/* ============================================================
+   Código Congelado — estilos
+   Tema visual: "hielo" (azules claros), amigable para principiantes.
+   Diseño responsivo: se adapta a computadora y a celular.
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --azul-profundo: #163a5f;
+  --azul-medio:    #2f6fa3;
+  --azul-hielo:    #8fd3ea;
+  --azul-claro:    #dff2fb;
+  --blanco:        #ffffff;
+  --verde:         #2ecc71;
+  --verde-suave:   #d6f7e3;
+  --rojo:          #e74c3c;
+  --rojo-suave:    #fbdcd8;
+  --dorado:        #b8860b;
+  --gris-codigo:   #1e2a38;
+  --sombra:        0 8px 24px rgba(22, 58, 95, 0.18);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #a6dcee 0%, #d4f0fa 45%, #eef9fd 100%);
+  color: var(--azul-profundo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 640px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------- Pantallas ---------------- */
+.pantalla {
+  display: none;
+  width: 100%;
+}
+.pantalla.activa {
+  display: block;
+  animation: aparecer 0.35s ease;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- Títulos ---------------- */
+.titulo {
+  text-align: center;
+  font-size: 2.3rem;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+.subtitulo {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+
+/* ---------------- Tarjeta ---------------- */
+.tarjeta {
+  background: var(--blanco);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--sombra);
+  margin-bottom: 20px;
+}
+.reglas {
+  list-style: none;
+  margin-top: 14px;
+}
+.reglas li {
+  margin: 9px 0;
+  padding-left: 22px;
+  position: relative;
+}
+.reglas li::before {
+  content: "•";
+  position: absolute;
+  left: 6px;
+  color: var(--azul-medio);
+  font-weight: 800;
+}
+
+/* ---------------- Botones ---------------- */
+.boton {
+  display: inline-block;
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0e2740;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+}
+.boton:hover { transform: translateY(-2px); background: var(--azul-medio); }
+.boton:active { transform: translateY(2px); box-shadow: 0 2px 0 #0e2740; }
+.boton-grande {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-size: 1.15rem;
+}
+
+/* ---------------- Barra de estado (nivel / vidas / puntos) ---------------- */
+.barra-estado {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.chip {
+  background: var(--blanco);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--sombra);
+  white-space: nowrap;
+}
+.chip-puntos { color: var(--dorado); }
+.chip-vidas  { letter-spacing: 1px; }
+
+/* ---------------- Pregunta ---------------- */
+.etiqueta-tema {
+  display: inline-block;
+  background: var(--azul-hielo);
+  color: var(--azul-profundo);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+.pregunta {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+.bloque-codigo {
+  background: var(--gris-codigo);
+  color: #e6edf3;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  white-space: pre;
+}
+.bloque-codigo code { font-family: inherit; }
+
+/* ---------------- Opciones A / B / C / D ---------------- */
+.opciones {
+  display: grid;
+  gap: 10px;
+}
+.opcion {
+  text-align: left;
+  background: var(--azul-claro);
+  color: var(--azul-profundo);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.opcion:hover:not(:disabled) {
+  background: #c4e7f6;
+  transform: translateX(2px);
+}
+.opcion .letra {
+  font-weight: 800;
+  margin-right: 8px;
+}
+.opcion:disabled { cursor: default; }
+.opcion.correcta {
+  background: var(--verde-suave);
+  border-color: var(--verde);
+}
+.opcion.incorrecta {
+  background: var(--rojo-suave);
+  border-color: var(--rojo);
+}
+
+/* ---------------- Retroalimentación ---------------- */
+.retro {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #cdd9e3;
+}
+.retro-texto {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.retro.exito .retro-texto { color: var(--verde); }
+.retro.fallo .retro-texto { color: var(--rojo); }
+.explicacion {
+  font-size: 0.96rem;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+/* ---------------- Pantalla de resultado ---------------- */
+.mensaje-resultado {
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.puntuacion-final {
+  text-align: center;
+  font-size: 1.15rem;
+}
+.puntuacion-final strong {
+  font-size: 1.7rem;
+  color: var(--dorado);
+}
+.aciertos {
+  text-align: center;
+  margin-top: 8px;
+  opacity: 0.8;
+}
+#titulo-resultado.victoria { color: var(--verde); }
+#titulo-resultado.derrota  { color: var(--rojo); }
+
+/* ---------------- Utilidades ---------------- */
+.oculto { display: none !important; }
+
+/* ---------------- Pie de página ---------------- */
+.pie {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* ============================================================
+   Responsivo: pantallas pequeñas (celular)
+   ============================================================ */
+@media (max-width: 480px) {
+  .titulo { font-size: 1.8rem; }
+  .subtitulo { font-size: 0.95rem; }
+  .tarjeta { padding: 16px; }
+  .pregunta { font-size: 1.1rem; }
+  .bloque-codigo { font-size: 0.9rem; padding: 12px; }
+  .chip { font-size: 0.8rem; padding: 6px 10px; }
+  .opcion { padding: 12px 13px; font-size: 0.95rem; }
+  .boton-grande { font-size: 1.05rem; }
+}
